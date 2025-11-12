@@ -10,7 +10,7 @@ function TestApi() {
     const fetchData = async () => {
       try {
         const result = await productApi(); // productApi trả về response.data
-        setProduct(result.product); // API trả về một đối tượng với mảng 'product'
+        setProduct(result); // API trả về một đối tượng với mảng 'product'
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -25,7 +25,7 @@ function TestApi() {
     const fetchAllData = async () => {
       try {
         const result = await allProductsApi(); // productApi trả về response.data
-        setAllProducts(result.products); // API trả về một đối tượng với mảng 'products'
+        setAllProducts(result); // API trả về một đối tượng với mảng 'products'
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -37,24 +37,7 @@ function TestApi() {
   return (
     <>
       <h1 className="text-3xl bg-red-500 font-bold underline">Test API!</h1>
-      {product.length > 0 ? (
-        product.map((item, index) => (
-          <div
-            key={index}
-            className="p-4 mb-3 border rounded-lg shadow bg-white"
-          >
-            <h2 className="text-xl font-semibold">{item.nameProduct}</h2>
-            <p>Hãng: {item.brand}</p>
-            <p>Giá mới: {item.newPrice.toLocaleString()} VND</p>
-            <p>Giá cũ: {item.oldPrice.toLocaleString()} VND</p>
-            <p>Khuyến mãi: {item.promotion}%</p>
-            <p>Dung lượng: {item.shortDescription}</p>
-            <p>Tình trạng: {item.status}</p>
-          </div>
-        ))
-      ) : (
-        <p>Đang tải dữ liệu...</p>
-      )}
+
       {/* Test API All PRODUCTS  */}
       <h1 className="text-3xl bg-red-500 font-bold underline">
         Test API All PRODUCTS!
@@ -66,12 +49,13 @@ function TestApi() {
             className="p-4 mb-3 border rounded-lg shadow bg-white"
           >
             <div>
-              <p>Hãng: {item.brand}</p>
+              <p>{item.nameProduct}</p>
+              {/* <p>Hãng: {item.brand}</p>
               <p>Giá mới: {item.newPrice.toLocaleString()} VND</p>
               <p>Giá cũ: {item.oldPrice.toLocaleString()} VND</p>
               <p>Khuyến mãi: {item.promotion}%</p>
               <p>Dung lượng: {item.shortDescription}</p>
-              <p>Tình trạng: {item.status}</p>
+              <p>Tình trạng: {item.status}</p> */}
             </div>
           </div>
         ))
